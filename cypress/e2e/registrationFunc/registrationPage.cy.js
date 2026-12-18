@@ -203,8 +203,5 @@ describe("Registration Page tests", () => {
     cy.contains(".modal-footer>button", "Register").should("be.disabled");
   });
 
-  
-
-
 
 });
