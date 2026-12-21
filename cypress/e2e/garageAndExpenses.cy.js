@@ -2,6 +2,8 @@ import GaragePage from "./garageExpensesPage/garagePage";
 import ExpensesPage from "./garageExpensesPage/expensesPage";
 
 describe("Garage and Expenses tests", () => {
+  let carId;
+
   beforeEach(() => {
     cy.visit("/", {
       auth: {
@@ -13,16 +15,6 @@ describe("Garage and Expenses tests", () => {
       "button.btn.btn-outline-white.header_signin",
       "Sign In",
     ).click();
-
-    /* cy.env(["login", "password"]).then(({ login, password }) => {
-      cy.get("#signinEmail").type(login);
-      cy.get("#signinPassword").type(password);
-
-      cy.get(".modal-footer>button.btn.btn-primary").click();
-
-      cy.url().should("include", "/panel/garage");
-    });*/
-
     cy.get("#signinEmail").type("rodrigasGomes@gmail.com");
     cy.get("#signinPassword").type("Mypassword1234");
 
@@ -31,6 +23,12 @@ describe("Garage and Expenses tests", () => {
     cy.url().should("include", "/panel/garage");
   });
 
+  afterEach(() => {
+    if (carId) {
+      cy.request("DELETE", `/api/cars/${carId}`);
+      carId = null;
+    }
+  });
   it("Should add a new car and add fuel expenses", () => {
     const brand = "Porsche";
     const model = "911";
@@ -41,18 +39,19 @@ describe("Garage and Expenses tests", () => {
     const litre = "5";
     const cost = "350";
 
+    cy.intercept("POST", "**/api/cars").as("createCar");
+
     GaragePage.addCar(brand, model, mileage);
 
-    cy.contains(`${brand} ${model}`).should("be.visible");
+    cy.wait("@createCar").then(({ response }) => {
+      expect(response.statusCode).to.eq(201);
+      expect(response.body.data.id).to.exist;
 
-    ExpensesPage.addExpense(
-      brand + " " + model,
-      date,
-      expensesMileage,
-      litre,
-      cost,
-    );
-    cy.wait(1000);
-    ExpensesPage.clickAddExButton();
+      carId = response.body.data.id;
+
+      ExpensesPage.addExpense(carId, date, expensesMileage, litre, cost);
+      cy.wait(1000);
+      ExpensesPage.clickAddExButton();
+    });
   });
 });
