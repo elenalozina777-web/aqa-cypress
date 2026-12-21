@@ -32,17 +32,33 @@ class ExpensesPage {
     return cy.get(".modal-footer").contains("Add");
   }
   clickAddExButton() {
-    this.addExButton.wait(1000).click();
+    this.addExButton.should("be.enabled").click();
     return this;
   }
-
-  addExpense(vehicle, data, expensesMileage, litre, cost) {
+  /*addExpense(carId, data, expensesMileage, litre, cost) {
     this.addButton.click();
 
-    //cy.get(".modal-content").should("be.visible");
+    this.vehicleDropdown.then(($select) => {
+      const options = [...$select[0].options].map((option) => ({
+        value: option.value,
+        text: option.text,
+      }));
 
-    this.vehicleDropdown.select(vehicle).blur();
 
+      const carExists = options.some(
+        (option) => option.value === String(carId),
+      );
+
+      expect(carExists).to.be.true;*/
+
+  addExpense(carId, data, expensesMileage, litre, cost) {
+    cy.intercept("GET", "**/api/cars").as("getCars");
+
+    this.addButton.click();
+
+    cy.wait("@getCars");
+
+    this.vehicleDropdown.select(`0: ${carId}`).blur();
     this.reportDataInput.clear().type(data).blur();
     this.mileageInput.clear().type(expensesMileage);
     this.numberOfLiters.clear().type(litre);
@@ -51,7 +67,7 @@ class ExpensesPage {
     return this;
   }
 
-  /* open() {
+  open() {
     cy.visit("/panel/expenses", {
       failOnStatusCode: false,
       auth: {
@@ -60,7 +76,7 @@ class ExpensesPage {
       },
     });
     return this;
-  }*/
+  }
 }
 
 export default new ExpensesPage();
