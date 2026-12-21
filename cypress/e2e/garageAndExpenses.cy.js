@@ -14,22 +14,29 @@ describe("Garage and Expenses tests", () => {
       "Sign In",
     ).click();
 
-    cy.env(["login", "password"]).then(({ login, password }) => {
+    /* cy.env(["login", "password"]).then(({ login, password }) => {
       cy.get("#signinEmail").type(login);
       cy.get("#signinPassword").type(password);
 
       cy.get(".modal-footer>button.btn.btn-primary").click();
 
       cy.url().should("include", "/panel/garage");
-    });
+    });*/
+
+    cy.get("#signinEmail").type("rodrigasGomes@gmail.com");
+    cy.get("#signinPassword").type("Mypassword1234");
+
+    cy.get(".modal-footer > button.btn.btn-primary").click();
+
+    cy.url().should("include", "/panel/garage");
   });
 
   it("Should add a new car and add fuel expenses", () => {
-    const brand = "Ford";
-    const model = "Focus";
+    const brand = "Porsche";
+    const model = "911";
     const mileage = "35";
 
-    const date = "17.11.2026";
+    const date = "21.12.2026";
     const expensesMileage = "40";
     const litre = "5";
     const cost = "350";

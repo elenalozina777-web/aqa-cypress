@@ -51,7 +51,7 @@ class ExpensesPage {
     return this;
   }
 
-  /* open() {
+  open() {
     cy.visit("/panel/expenses", {
       failOnStatusCode: false,
       auth: {
@@ -60,7 +60,7 @@ class ExpensesPage {
       },
     });
     return this;
-  }*/
+  }
 }
 
 export default new ExpensesPage();

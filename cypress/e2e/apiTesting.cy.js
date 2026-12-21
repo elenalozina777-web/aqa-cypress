@@ -60,7 +60,7 @@ describe("Garage and Expenses tests", () => {
         url: "/api/expenses",
         body: {
           carId: carId,
-          reportedAt: "2026-11-20",
+          reportedAt: "2026-12-21",
           mileage: 36,
           liters: 11,
           totalCost: 11,
@@ -81,12 +81,11 @@ describe("Garage and Expenses tests", () => {
         cy.log(`Created expense ID: ${response.body.data.id}`);
 
         ExpensesPage.open();
-
         cy.url().should("include", "/panel/expenses");
-        cy.contains("td", "20.11.2026")
+        cy.contains("td", "21.12.2026")
           .parent("tr")
           .within(() => {
-            cy.contains("td", "20.11.2026").should("be.visible");
+            cy.contains("td", "21.12.2026").should("be.visible");
             cy.contains("td", "36").should("be.visible");
             cy.contains("td", "11L").should("be.visible");
             cy.contains("td", "11.00 USD").should("be.visible");

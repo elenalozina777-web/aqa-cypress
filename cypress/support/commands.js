@@ -20,6 +20,7 @@ Cypress.Commands.add("createExpense", (expenseData) => {
 
   return originalFn(element, text, options);
 });
+*/
 
 // ***********************************************
 // This example commands.js shows you how to

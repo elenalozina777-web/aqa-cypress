@@ -3,3 +3,4 @@ node_modules/
 /cypress/e2e/2-advanced-examples/
 # Cypress reports
 cypress/results/
+cypress/screenshots/
