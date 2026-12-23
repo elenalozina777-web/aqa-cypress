@@ -1,8 +1,6 @@
 import RegistrationPage from "./registrationPage.js";
 import { faker } from "@faker-js/faker";
 
-
-
 describe("Registration Page tests", () => {
   beforeEach("Auth", () => {
     cy.visit("https://qauto.forstudy.space/", {
@@ -202,6 +200,4 @@ describe("Registration Page tests", () => {
       .typeRepeatPassword("Asdfgh123!loker");
     cy.contains(".modal-footer>button", "Register").should("be.disabled");
   });
-
-
 });

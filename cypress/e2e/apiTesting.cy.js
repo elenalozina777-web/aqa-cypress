@@ -54,13 +54,15 @@ describe("Garage and Expenses tests", () => {
         expect(createdCar.initialMileage).to.eq(35);
         expect(createdCar.mileage).to.eq(35);
       });
+      const today = new Date().toISOString().split("T")[0];
+      const todayFormatted = today.split("-").reverse().join(".");
 
       const expenseData = {
         method: "POST",
         url: "/api/expenses",
         body: {
           carId: carId,
-          reportedAt: "2026-12-21",
+          reportedAt: today,
           mileage: 36,
           liters: 11,
           totalCost: 11,
@@ -82,10 +84,10 @@ describe("Garage and Expenses tests", () => {
 
         ExpensesPage.open();
         cy.url().should("include", "/panel/expenses");
-        cy.contains("td", "21.12.2026")
+        cy.contains("td", todayFormatted)
           .parent("tr")
           .within(() => {
-            cy.contains("td", "21.12.2026").should("be.visible");
+            cy.contains("td", todayFormatted).should("be.visible");
             cy.contains("td", "36").should("be.visible");
             cy.contains("td", "11L").should("be.visible");
             cy.contains("td", "11.00 USD").should("be.visible");
